@@ -1,0 +1,16 @@
+{
+  "name": "fine-you-drive",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data": "node tools/fetch-osm.mjs && node tools/build-data.mjs",
+    "build": "node tools/build.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@fontsource-variable/doto": "^5.3.1",
+    "@fontsource/barlow": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}

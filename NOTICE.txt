@@ -1,0 +1,2 @@
+Map data in site/data is (c) OpenStreetMap contributors, available under the Open Database License: https://www.openstreetmap.org/copyright
+Fonts: Doto and Barlow, SIL Open Font License 1.1.

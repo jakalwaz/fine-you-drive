@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fine, You Drive</title>
+<meta name="description" content="The bus is late again. Drive the real route 6 through London, Ontario and try to beat what the real driver did.">
+<meta name="theme-color" content="#1a2048">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c8a5b'/%3E%3Ctext x='16' y='25' font-family='sans-serif' font-weight='800' font-size='25' text-anchor='middle' fill='white'%3E6%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/doto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-screen="loading">
+<canvas id="view" aria-label="A city bus on a snowy night street"></canvas>
+
+<p id="loading" role="status">Warming up the bus</p>
+
+<main id="menu">
+  <h1>Fine, you drive</h1>
+  <p class="lead">You say the bus is always late. This is the real 6 through campus and down Richmond, with the real stops, the real timetable, and a real driver to beat.</p>
+  <div id="shifts" role="group" aria-label="Choose a shift"></div>
+  <label class="race">Race the real bus from <select id="run"></select></label>
+  <button id="start" class="go" type="button">Start the shift</button>
+  <p class="keys">Arrow keys or WASD to drive, Shift with the brake to stop hard. Space for the doors, C for the view.</p>
+  <details><summary>What is real here?</summary>
+    <p>Streets, buildings, business names and stops come from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Times come from the public London Transit feeds, recorded on December 23 and 24, 2026. The two campus towers are modelled by hand, and trees along the streets, traffic, riders and light timings are made up, and the ground is flat. This is not run or endorsed by London Transit.</p>
+  </details>
+</main>
+
+<section id="hud" aria-label="Driving">
+  <div id="sign">
+    <div class="row"><span id="next"></span><span id="away"></span></div>
+    <div class="row small"><span id="who"></span><span id="clock"></span></div>
+  </div>
+  <div id="route" aria-hidden="true"><div id="stops"></div><b id="them">real 6</b><b id="me">you</b></div>
+  <div id="texts" aria-live="polite"></div>
+  <p id="toast" role="status"></p>
+  <p id="hint"></p>
+  <div id="dials"><span><b id="speed">0</b> km/h</span><span><b id="riders">0</b> riders</span></div>
+  <div id="tools"><button type="button" id="camera">View</button><button type="button" id="mute" aria-pressed="false">Mute</button><button type="button" id="hold">Pause</button></div>
+  <button type="button" id="door" data-ready="false">Doors</button>
+  <div class="pads left"><button type="button" data-pad="left" aria-label="Steer left">◀</button><button type="button" data-pad="right" aria-label="Steer right">▶</button></div>
+  <div class="pads right"><button type="button" data-pad="brake">Brake</button><button type="button" data-pad="go">Go</button></div>
+</section>
+
+<section id="pause" role="dialog" aria-label="Paused">
+  <h2>Paused</h2>
+  <button type="button" id="resume" class="go">Keep driving</button>
+  <button type="button" id="help" aria-pressed="true">Steering help</button>
+  <button type="button" id="rescue">Back on the road</button>
+  <button type="button" id="quit">End the shift</button>
+</section>
+
+<section id="done" aria-label="Your result">
+  <div id="ticket"></div>
+  <div class="after"><button type="button" id="again" class="go">Drive it again</button><button type="button" id="save">Save the picture</button><button type="button" id="leave">Pick another shift</button></div>
+</section>
+
+<section id="broken" role="alert"><h2>The bus will not start</h2><p id="why"></p></section>
+<script type="module" src="game.js"></script>
+</body>
+</html>
